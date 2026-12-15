@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-audit
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.jpnauditreadinesscompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-audit")
+  (:iri-base "https://itonami.cloud/ns/jpn-audit-readiness-compliance#")
+
+  (class :jpn-audit-readiness-compliance/AuditReadinessOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-audit-readiness-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-audit-readiness-compliance/entityId)
+    (:required [:jpn-audit-readiness-compliance/entityId :jpn-audit-readiness-compliance/legalName :jpn-audit-readiness-compliance/iso3166Code :jpn-audit-readiness-compliance/incorporationDate :jpn-audit-readiness-compliance/publicContractor :jpn-audit-readiness-compliance/fundAmount :jpn-audit-readiness-compliance/regulationId])
+    (:invariant "An operator entity must have a valid ISO 3166 country code and a non-null incorporation date before registration.")
+    (:meaning "governed-entity"))
+
+  (class :jpn-audit-readiness-compliance/AuditScopeRegulation
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-audit-readiness-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-audit-readiness-compliance/regulationId)
+    (:required [:jpn-audit-readiness-compliance/regulationId :jpn-audit-readiness-compliance/articleNumber :jpn-audit-readiness-compliance/scopeType :jpn-audit-readiness-compliance/clauseText :jpn-audit-readiness-compliance/effectiveDate])
+    (:invariant "Each regulation clause must have a valid article number and scope type; scope type must be either mandatory or discretionary.")
+    (:meaning "normative-rule"))
+
+  (class :jpn-audit-readiness-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-audit-readiness-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-audit-readiness-compliance/phaseId)
+    (:required [:jpn-audit-readiness-compliance/phaseId :jpn-audit-readiness-compliance/phaseName :jpn-audit-readiness-compliance/status :jpn-audit-readiness-compliance/startedAt :jpn-audit-readiness-compliance/completedAt :jpn-audit-readiness-compliance/registryId :jpn-audit-readiness-compliance/directiveId])
+    (:invariant "A phase cannot transition to completed unless all required ledger entries within the phase are verified.")
+    (:meaning "workflow-state"))
+
+  (class :jpn-audit-readiness-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-audit-readiness-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-audit-readiness-compliance/entryId)
+    (:required [:jpn-audit-readiness-compliance/entryId :jpn-audit-readiness-compliance/entryType :jpn-audit-readiness-compliance/recordedAt :jpn-audit-readiness-compliance/severity :jpn-audit-readiness-compliance/verified :jpn-audit-readiness-compliance/phaseId])
+    (:invariant "Once recorded, a ledger entry is immutable; only the verified flag may be updated post-recording.")
+    (:meaning "immutable-record"))
+
+  (class :jpn-audit-readiness-compliance/ComplianceRegistryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-audit-readiness-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-audit-readiness-compliance/registryId)
+    (:required [:jpn-audit-readiness-compliance/registryId :jpn-audit-readiness-compliance/registrationDate :jpn-audit-readiness-compliance/lastReviewedAt :jpn-audit-readiness-compliance/readinessScore :jpn-audit-readiness-compliance/active :jpn-audit-readiness-compliance/entityId])
+    (:invariant "A binding directive must reference a valid target phase and cannot be issued against a completed phase.")
+    (:meaning "governance-authority"))
+
+  (class :jpn-audit-readiness-compliance/GovernorDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-audit-readiness-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-audit-readiness-compliance/directiveId)
+    (:required [:jpn-audit-readiness-compliance/directiveId :jpn-audit-readiness-compliance/directiveType :jpn-audit-readiness-compliance/issuedAt :jpn-audit-readiness-compliance/rationale :jpn-audit-readiness-compliance/binding])
+    (:invariant "The readiness score must be in the range [0.0, 1.0] and is recomputed on every registry review.")
+    (:meaning "posture-snapshot"))
+
+  (relation :jpn-audit-readiness-compliance/operatorHasRegistryRecord
+    (:from :jpn-audit-readiness-compliance/AuditReadinessOperator)
+    (:to :jpn-audit-readiness-compliance/ComplianceRegistryRecord)
+    (:foreign-key :jpn-audit-readiness-compliance/entityId))
+
+  (relation :jpn-audit-readiness-compliance/registryRecordTracksPhase
+    (:from :jpn-audit-readiness-compliance/ComplianceRegistryRecord)
+    (:to :jpn-audit-readiness-compliance/CompliancePhase)
+    (:foreign-key :jpn-audit-readiness-compliance/registryId))
+
+  (relation :jpn-audit-readiness-compliance/phaseContainsLedgerEntry
+    (:from :jpn-audit-readiness-compliance/CompliancePhase)
+    (:to :jpn-audit-readiness-compliance/AuditLedgerEntry)
+    (:foreign-key :jpn-audit-readiness-compliance/phaseId))
+
+  (relation :jpn-audit-readiness-compliance/governorDirectiveTargetsPhase
+    (:from :jpn-audit-readiness-compliance/GovernorDirective)
+    (:to :jpn-audit-readiness-compliance/CompliancePhase)
+    (:foreign-key :jpn-audit-readiness-compliance/directiveId))
+
+  (relation :jpn-audit-readiness-compliance/auditScopeAppliesToOperator
+    (:from :jpn-audit-readiness-compliance/AuditScopeRegulation)
+    (:to :jpn-audit-readiness-compliance/AuditReadinessOperator)
+    (:foreign-key :jpn-audit-readiness-compliance/regulationId))
+
+  (action :jpn-audit-readiness-compliance/register-operator-for-audit-readiness
+    (:target :jpn-audit-readiness-compliance/AuditReadinessOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new operator entity in the audit-readiness compliance system and creates an associated registry record."))
+
+  (action :jpn-audit-readiness-compliance/advance-compliance-phase
+    (:target :jpn-audit-readiness-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a compliance phase from in-progress to completed, recording the completion timestamp."))
+
+  (action :jpn-audit-readiness-compliance/record-audit-ledger-entry
+    (:target :jpn-audit-readiness-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the audit ledger documenting a finding, remediation, or observation."))
+
+  (action :jpn-audit-readiness-compliance/issue-governor-directive
+    (:target :jpn-audit-readiness-compliance/GovernorDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a binding or advisory directive from the compliance governor to guide operator remediation or phase management."))
+
+  (action :jpn-audit-readiness-compliance/review-registry-record
+    (:target :jpn-audit-readiness-compliance/ComplianceRegistryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs a compliance review of an operator's registry record, updating the readiness score and last-reviewed timestamp."))
+
+)
