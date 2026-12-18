@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AuditReadinessOperator } from './AuditReadinessOperator.js';
+import type { Iso3166JpnAuditConceptNode } from './Iso3166JpnAuditConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AuditScopeRegulation {
+export namespace Iso3166JpnAuditCrosswalkEdge {
   export type PropertyKeys =
-    | 'articleNumber'
-    | 'clauseText'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'regulationId'
-    | 'scopeType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableOperators: AuditReadinessOperator.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166JpnAuditConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArticleNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly articleNumber: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClauseText'
+     *   display name: 'ConceptNodeId'
      */
-    readonly clauseText: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +58,9 @@ export namespace AuditScopeRegulation {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace AuditScopeRegulation {
     /**
      *   property status: active
      *
-     *   display name: 'RegulationId'
+     *   display name: 'MappingRelation'
      */
-    readonly regulationId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scopeType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace AuditScopeRegulation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AuditScopeRegulation, AuditScopeRegulation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnAuditCrosswalkEdge, Iso3166JpnAuditCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditScopeRegulation.Props = keyof AuditScopeRegulation.Props,
-  > = $Osdk.Instance<AuditScopeRegulation, OPTIONS, K>;
+    K extends keyof Iso3166JpnAuditCrosswalkEdge.Props = keyof Iso3166JpnAuditCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166JpnAuditCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditScopeRegulation.Props = keyof AuditScopeRegulation.Props,
+    K extends keyof Iso3166JpnAuditCrosswalkEdge.Props = keyof Iso3166JpnAuditCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AuditScopeRegulation extends $ObjectTypeDefinition {
+export interface Iso3166JpnAuditCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AuditScopeRegulation';
-  primaryKeyApiName: 'regulationId';
+  apiName: 'Iso3166JpnAuditCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AuditScopeRegulation.ObjectSet;
-    props: AuditScopeRegulation.Props;
-    linksType: AuditScopeRegulation.Links;
-    strictProps: AuditScopeRegulation.StrictProps;
-    requiredProps: 'regulationId';
-    apiName: 'AuditScopeRegulation';
-    description: 'A regulation clause from the Board of Audit Act defining mandatory or discretionary audit scope.';
-    displayName: 'Audit Scope Regulation';
+    objectSet: Iso3166JpnAuditCrosswalkEdge.ObjectSet;
+    props: Iso3166JpnAuditCrosswalkEdge.Props;
+    linksType: Iso3166JpnAuditCrosswalkEdge.Links;
+    strictProps: Iso3166JpnAuditCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166JpnAuditCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-JPN-AUDIT concepts to external registries.';
+    displayName: 'ISO3166-JPN-AUDIT Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,30 @@ export interface AuditScopeRegulation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableOperators: $ObjectMetadata.Link<AuditReadinessOperator, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166JpnAuditConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'regulationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArticleNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      articleNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClauseText'
+       *   display name: 'ConceptNodeId'
        */
-      clauseText: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +193,9 @@ export interface AuditScopeRegulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface AuditScopeRegulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegulationId'
+       *   display name: 'MappingRelation'
        */
-      regulationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeType'
+       *   display name: 'OntologyVerificationState'
        */
-      scopeType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,23 @@ export interface AuditScopeRegulation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AuditScopeRegulation';
+    rid: 'ri.Iso3166JpnAuditCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'regulationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AuditScopeRegulation = {
+export const Iso3166JpnAuditCrosswalkEdge = {
   type: 'object',
-  apiName: 'AuditScopeRegulation',
+  apiName: 'Iso3166JpnAuditCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'regulationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AuditScopeRegulation',
+    rid: 'ri.Iso3166JpnAuditCrosswalkEdge',
   },
-} satisfies AuditScopeRegulation & { internalDoNotUseMetadata: { rid: string } } as AuditScopeRegulation;
+} satisfies Iso3166JpnAuditCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Iso3166JpnAuditCrosswalkEdge;
